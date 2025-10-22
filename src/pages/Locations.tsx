@@ -1,11 +1,12 @@
-import { LocationCardLayout, Loader } from '../components'
-import { useInfiniteScroll } from '../hooks/useInfiniteScroll'
-import type { Location } from '../types'
-import { API_CONFIG } from '../api'
+import { LocationCardLayout } from '@entities'
+import { Loader } from '@shared/ui'
+import { useInfiniteScroll } from '@shared/hooks'
+import type { LocationType } from '@shared/types'
+import { API_CONFIG } from '@shared/api'
 
 const Locations = () => {
   const { data, isInitialLoading, isLoading, lasElementRef } =
-    useInfiniteScroll<Location>(API_CONFIG.ENDPOINTS.LOCATIONS)
+    useInfiniteScroll<LocationType>(API_CONFIG.ENDPOINTS.LOCATIONS)
 
   if (isInitialLoading) {
     return <Loader />

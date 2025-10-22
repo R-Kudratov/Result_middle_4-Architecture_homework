@@ -1,12 +1,15 @@
 import { useParams } from 'react-router-dom'
-import { useFetch } from '../hooks/useFetch'
-import { BackButton, Loader } from '../components'
-import type { Character } from '../types'
-import { API_CONFIG } from '../api'
+import { DetailCharacterCardLayout } from '@entities'
+import { NavigateButton } from '@features'
+import { useFetch } from '@shared/hooks'
+import { Loader } from '@shared/ui'
+import { API_CONFIG } from '@shared/api'
+
+import type { CharacterType } from '@shared/types'
 
 const CharacterDetail = () => {
   const { id } = useParams<{ id: string }>()
-  const [character, isLoading] = useFetch<Character>(
+  const [character, isLoading] = useFetch<CharacterType>(
     `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.CHARACTERS}/${id}`
   )
 
@@ -17,39 +20,9 @@ const CharacterDetail = () => {
       {!character ? (
         <p>Персонаж не найден</p>
       ) : (
-        <div className='flex w-200 bg-[#192b3a] rounded-lg shadow-xl/10'>
-          <div className='w-1/2'>
-            <img
-              src={character.image}
-              alt={character.name}
-              className='w-full h-full object-cover rounded-l-lg'
-            />
-          </div>
-          <div className='flex flex-col justify-between w-1/2 p-8'>
-            <h1 className='text-4xl font-bold mb-4'>{character.name}</h1>
-            <div className='flex flex-col items-baseline'>
-              <p>Статус: {character.status}</p>
-              <p>Вид: {character.species}</p>
-              <p>Пол: {character.gender}</p>
-              {character.type && <p>Тип: {character.type}</p>}
-            </div>
-
-            <div className='border-t pt-6'>
-              <h3 className='text-lg font-semibold text-gray-700 mb-2'>Дата создания</h3>
-              <p className='text-gray-600'>
-                {new Date(character.created).toLocaleString('ru-RU', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                  hour: '2-digit',
-                  minute: '2-digit',
-                })}
-              </p>
-            </div>
-          </div>
-        </div>
+        <DetailCharacterCardLayout character={character} />
       )}
-      <BackButton url='/characters' text='Вернуться к списку персонажей' />
+      <NavigateButton to={'/characters'}>Вернуться к списку персонажей</NavigateButton>
     </div>
   )
 }

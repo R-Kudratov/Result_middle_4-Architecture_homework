@@ -1,12 +1,12 @@
-import { EpisodeCardLayout, Loader } from '../components'
-import { useInfiniteScroll } from '../hooks/useInfiniteScroll'
-import type { Episode } from '../types'
-import { API_CONFIG } from '../api'
+import { EpisodeCardLayout } from '@entities'
+import { Loader } from '@shared/ui'
+import { useInfiniteScroll } from '@shared/hooks'
+import { API_CONFIG } from '@shared/api'
+import type { EpisodeType } from '@shared/types'
 
 const Episodes = () => {
-  const { data, isInitialLoading, isLoading, lasElementRef } = useInfiniteScroll<Episode>(
-    API_CONFIG.ENDPOINTS.EPISODES
-  )
+  const { data, isInitialLoading, isLoading, lasElementRef } =
+    useInfiniteScroll<EpisodeType>(API_CONFIG.ENDPOINTS.EPISODES)
 
   if (isInitialLoading) {
     return <Loader />

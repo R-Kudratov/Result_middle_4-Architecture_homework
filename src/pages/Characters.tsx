@@ -1,11 +1,12 @@
-import { CharacterCardLayout, Loader } from '../components'
-import { useInfiniteScroll } from '../hooks/useInfiniteScroll'
-import type { Character } from '../types'
-import { API_CONFIG } from '../api'
+import { CharacterCardLayout } from '@entities'
+import { Loader } from '@shared/ui'
+import { useInfiniteScroll } from '@shared/hooks'
+import { API_CONFIG } from '@shared/api'
+import type { CharacterType } from '@shared/types'
 
 const Characters = () => {
   const { data, isInitialLoading, isLoading, lasElementRef } =
-    useInfiniteScroll<Character>(API_CONFIG.ENDPOINTS.CHARACTERS)
+    useInfiniteScroll<CharacterType>(API_CONFIG.ENDPOINTS.CHARACTERS)
 
   if (isInitialLoading) {
     return <Loader />

@@ -1,13 +1,14 @@
 import { useParams } from 'react-router-dom'
-import { useFetch } from '../hooks/useFetch'
-import { BackButton, Loader } from '../components'
-import { DetailTextCardLayout } from './components/DetailTextCardLayout'
-import type { Episode } from '../types'
-import { API_CONFIG } from '../api'
+import { DetailTextCardLayout } from '@entities'
+import { NavigateButton } from '@features'
+import { useFetch } from '@shared/hooks'
+import { Loader } from '@shared/ui'
+import type { EpisodeType } from '@shared/types'
+import { API_CONFIG } from '@shared/api'
 
 const EpisodeDetail = () => {
   const { id } = useParams<{ id: string }>()
-  const [episode, isLoading] = useFetch<Episode>(
+  const [episode, isLoading] = useFetch<EpisodeType>(
     `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.EPISODES}/${id}`
   )
 
@@ -23,7 +24,7 @@ const EpisodeDetail = () => {
           <p>Номер эпизода: {episode.episode}</p>
         </DetailTextCardLayout>
       )}
-      <BackButton url={'/episodes'} text={'Вернуться к списку эпизодов'} />
+      <NavigateButton to={'/episodes'}>Вернуться к списку эпизодов</NavigateButton>
     </div>
   )
 }

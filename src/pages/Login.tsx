@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useUser } from '../hooks/useUser'
+import { useUser } from '@features'
+import { Button } from '@shared/ui'
 
 const Login = () => {
   const user = useUser()
@@ -39,12 +40,7 @@ const Login = () => {
             error ? 'border-red-500' : ''
           }`}
         />
-        <button
-          type='submit'
-          className='py-2 px-6 text-bold bg-green-600 hover:bg-green-800 rounded-full duration-150 ease-in-out'
-        >
-          Войти
-        </button>
+        <Button>Войти</Button>
       </form>
     </div>
   )

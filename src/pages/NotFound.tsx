@@ -1,4 +1,4 @@
-import { BackButton } from '../components'
+import { NavigateButton } from '@features'
 import NotFoundImage from '/images/404.png'
 
 const NotFound = () => {
@@ -12,7 +12,7 @@ const NotFound = () => {
         Возможно, Рик переместил эту страницу в другое измерение, или она просто не была
         создана. Но не волнуйтесь - мы поможем вам вернуться домой!
       </p>
-      <BackButton url={'/'} text={'Вернуться домой'}></BackButton>
+      <NavigateButton to={'/'}>Вернуться домой</NavigateButton>
     </div>
   )
 }
