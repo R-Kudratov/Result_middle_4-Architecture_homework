@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import { Text } from '@mantine/core'
 import { DetailTextCardLayout } from '@entities'
 import { NavigateButton } from '@features'
 import { useFetch } from '@shared/hooks'
@@ -16,8 +17,10 @@ const LocationDetail = () => {
 
   return (
     <div>
-      {!location ? (
-        <p>Локация не найдена</p>
+      {!location.name ? (
+        <Text size='xl' mb={20}>
+          Локация не найдена
+        </Text>
       ) : (
         <DetailTextCardLayout name={location.name} creationDate={location.created}>
           <p>Тип: {location.type}</p>

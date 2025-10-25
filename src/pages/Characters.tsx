@@ -1,4 +1,5 @@
 import { CharacterCardLayout } from '@entities'
+import { Flex } from '@mantine/core'
 import { Loader } from '@shared/ui'
 import { useInfiniteScroll } from '@shared/hooks'
 import { API_CONFIG } from '@shared/api'
@@ -13,7 +14,7 @@ const Characters = () => {
   }
 
   return (
-    <div className='flex flex-wrap justify-center gap-5'>
+    <Flex gap={20} w='100%' wrap={'wrap'} justify='center'>
       {data.map((character, index) => (
         <div
           ref={index === data.length - 1 ? lasElementRef : undefined}
@@ -27,7 +28,7 @@ const Characters = () => {
           <Loader />
         </div>
       )}
-    </div>
+    </Flex>
   )
 }
 

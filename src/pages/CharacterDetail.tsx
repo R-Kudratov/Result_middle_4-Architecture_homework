@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { DetailCharacterCardLayout } from '@entities'
+import { Text } from '@mantine/core'
 import { NavigateButton } from '@features'
 import { useFetch } from '@shared/hooks'
 import { Loader } from '@shared/ui'
@@ -18,7 +19,9 @@ const CharacterDetail = () => {
   return (
     <div>
       {!character ? (
-        <p>Персонаж не найден</p>
+        <Text size='xl' mb={20}>
+          Персонаж не найден
+        </Text>
       ) : (
         <DetailCharacterCardLayout character={character} />
       )}

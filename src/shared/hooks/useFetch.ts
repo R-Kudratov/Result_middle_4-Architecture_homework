@@ -19,6 +19,7 @@ export const useFetch = <T>(url: string): [T, boolean] => {
           throw new Error('Ошибка запроса')
         }
         const result = await response.json()
+        if (result.length === 0) throw new Error('Нет данных')
         setAllData(result)
       } catch (error) {
         if (signal.aborted) return

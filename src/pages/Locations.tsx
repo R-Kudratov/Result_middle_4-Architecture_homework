@@ -1,4 +1,5 @@
 import { LocationCardLayout } from '@entities'
+import { Flex } from '@mantine/core'
 import { Loader } from '@shared/ui'
 import { useInfiniteScroll } from '@shared/hooks'
 import type { LocationType } from '@shared/types'
@@ -13,7 +14,7 @@ const Locations = () => {
   }
 
   return (
-    <div className='flex flex-wrap justify-center gap-5'>
+    <Flex gap={20} w='100%' wrap={'wrap'} justify='center'>
       {data.map((location, index) => (
         <div
           ref={index === data.length - 1 ? lasElementRef : undefined}
@@ -27,7 +28,7 @@ const Locations = () => {
           <Loader />
         </div>
       )}
-    </div>
+    </Flex>
   )
 }
 

@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
+import { Group, Container, Card, Flex } from '@mantine/core'
 import { Loader } from '@shared/ui'
 import { UserStatus } from '@features'
 
@@ -10,29 +11,33 @@ const navLinkStyle = ({ isActive }: { isActive: boolean }) =>
 
 export const Layout = () => {
   return (
-    <div className='relative flex flex-col items-center w-[800px]'>
-      <nav className='fixed z-100 top-5 flex items-center justify-center gap-4 px-3 h-12 rounded-4xl bg-[#192b3a] shadow-xl/10'>
-        <NavLink to='/' className={navLinkStyle}>
-          Главная
-        </NavLink>
-        <NavLink to='/characters' className={navLinkStyle}>
-          Персонажи
-        </NavLink>
-        <NavLink to='/locations' className={navLinkStyle}>
-          Локации
-        </NavLink>
-        <NavLink to='/episodes' className={navLinkStyle}>
-          Эпизоды
-        </NavLink>
-        <div className='hover:bg-[#24475b] px-4 py-1 rounded-3xl duration-200 ease-in-out cursor-pointer'>
-          <UserStatus />
-        </div>
-      </nav>
+    <Flex direction='column' align='center' w={800}>
+      <Container className='fixed z-100 top-5'>
+        <Card bg='#192b3a' px={12} py={8} radius='xl' shadow='md'>
+          <Group gap={16}>
+            <NavLink to='/' className={navLinkStyle}>
+              Главная
+            </NavLink>
+            <NavLink to='/characters' className={navLinkStyle}>
+              Персонажи
+            </NavLink>
+            <NavLink to='/locations' className={navLinkStyle}>
+              Локации
+            </NavLink>
+            <NavLink to='/episodes' className={navLinkStyle}>
+              Эпизоды
+            </NavLink>
+            <div className='hover:bg-[#24475b] px-4 py-1 rounded-3xl duration-200 ease-in-out cursor-pointer'>
+              <UserStatus />
+            </div>
+          </Group>
+        </Card>
+      </Container>
       <main className='w-full mt-15'>
         <Suspense fallback={<Loader />}>
           <Outlet />
         </Suspense>
       </main>
-    </div>
+    </Flex>
   )
 }

@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { DetailTextCardLayout } from '@entities'
+import { Text } from '@mantine/core'
 import { NavigateButton } from '@features'
 import { useFetch } from '@shared/hooks'
 import { Loader } from '@shared/ui'
@@ -17,7 +18,9 @@ const EpisodeDetail = () => {
   return (
     <div>
       {!episode ? (
-        <p>Эпизод не найден</p>
+        <Text size='xl' mb={20}>
+          Эпизод не найден
+        </Text>
       ) : (
         <DetailTextCardLayout name={episode.name} creationDate={episode.created}>
           <p>Дата выхода: {episode.air_date}</p>

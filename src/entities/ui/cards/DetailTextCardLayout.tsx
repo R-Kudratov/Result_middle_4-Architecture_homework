@@ -1,3 +1,5 @@
+import { Card, Container, Divider, Flex, Title, Text } from '@mantine/core'
+
 type DetailTextCardProps = {
   name: string
   creationDate: string
@@ -10,22 +12,28 @@ export const DetailTextCardLayout = ({
   children,
 }: DetailTextCardProps) => {
   return (
-    <div className='flex flex-col items-center gap-4 w-150 mx-auto mb-10 py-5 px-5 bg-[#192b3a] rounded-2xl shadow-xl/10'>
-      <h1 className='text-4xl font-bold'>{name}</h1>
-      <div className='flex flex-col items-center'>{children}</div>
+    <Card w={600} mb={40} p={20} mx='auto' radius='lg' bg='#192b3a' shadow='lg'>
+      <Flex w={'100%'} direction='column' align='center' gap={10}>
+        <Title size={40}>{name}</Title>
+        <Container className='text-md'>{children}</Container>
 
-      <div className='border-t pt-4 w-1/2'>
-        <h3 className='text-lg font-semibold text-gray-700 mb-2'>Дата создания</h3>
-        <p className='text-gray-600'>
-          {new Date(creationDate).toLocaleString('ru-RU', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-          })}
-        </p>
-      </div>
-    </div>
+        <Divider w='90%' my='sm' color='gray.7' />
+
+        <Container>
+          <Title size={24} mb={8} c='gray.7'>
+            Дата создания
+          </Title>
+          <Text size='sm' c='gray.7' className='text-gray-600'>
+            {new Date(creationDate).toLocaleString('ru-RU', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+            })}
+          </Text>
+        </Container>
+      </Flex>
+    </Card>
   )
 }

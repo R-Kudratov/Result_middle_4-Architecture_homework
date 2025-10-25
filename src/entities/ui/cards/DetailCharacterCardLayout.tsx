@@ -1,4 +1,5 @@
 import type { CharacterType } from '@shared/types'
+import { Card, Container, Flex, Title, Text, Image, Divider } from '@mantine/core'
 
 export const DetailCharacterCardLayout = ({
   character,
@@ -6,36 +7,37 @@ export const DetailCharacterCardLayout = ({
   character: CharacterType
 }) => {
   return (
-    <div className='flex w-200 mb-10 bg-[#192b3a] rounded-lg shadow-xl/10'>
-      <div className='w-1/2'>
-        <img
-          src={character.image}
-          alt={character.name}
-          className='w-full h-full object-cover rounded-l-lg'
-        />
-      </div>
-      <div className='flex flex-col justify-between w-1/2 p-8'>
-        <h1 className='text-4xl font-bold mb-4'>{character.name}</h1>
-        <div className='flex flex-col items-baseline'>
-          <p>Статус: {character.status}</p>
-          <p>Вид: {character.species}</p>
-          <p>Пол: {character.gender}</p>
-          {character.type && <p>Тип: {character.type}</p>}
-        </div>
+    <Card w={800} mb={40} p={0} bg='#192b3a' radius='lg' shadow='lg'>
+      <Flex>
+        <Container w='50%' p={0}>
+          <Image src={character.image} alt={character.name} />
+        </Container>
+        <Flex w='50%' p={32} direction='column' justify='space-between'>
+          <Title size={40}>{character.name}</Title>
+          <Container className='text-md'>
+            <p>Статус: {character.status}</p>
+            <p>Вид: {character.species}</p>
+            <p>Пол: {character.gender}</p>
+            {character.type && <p>Тип: {character.type}</p>}
+          </Container>
 
-        <div className='border-t pt-6'>
-          <h3 className='text-lg font-semibold text-gray-700 mb-2'>Дата создания</h3>
-          <p className='text-gray-600'>
-            {new Date(character.created).toLocaleString('ru-RU', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit',
-            })}
-          </p>
-        </div>
-      </div>
-    </div>
+          <Divider my='sm' color='gray.7' />
+          <Container>
+            <Title size={24} mb={8} c='gray.7'>
+              Дата создания
+            </Title>
+            <Text c='gray.7'>
+              {new Date(character.created).toLocaleString('ru-RU', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+              })}
+            </Text>
+          </Container>
+        </Flex>
+      </Flex>
+    </Card>
   )
 }
