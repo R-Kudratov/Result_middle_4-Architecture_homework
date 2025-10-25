@@ -1,14 +1,15 @@
+import { Text, Image, Flex } from '@mantine/core'
 import Logo from '/images/Rick-And-Morty-Logo.png'
 
 const Home = () => {
   return (
-    <div className='flex flex-col items-center gap-5'>
-      <img src={Logo} alt='Rick and Morty logo' className='w-120' />
-      <p className='text-xl text-[#00b5cc] max-w-3xl mx-auto'>
+    <Flex direction='column' gap={20} align='center'>
+      <Image src={Logo} alt='Rick and Morty logo' w={480} />
+      <Text size='xl' w='90%' c='#00b5cc'>
         Исследуйте вселенную, полную безумных приключений, невероятных персонажей и
         удивительных локаций из культового мультсериала.
-      </p>
-    </div>
+      </Text>
+    </Flex>
   )
 }
 

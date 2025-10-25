@@ -1,13 +1,15 @@
 import { useParams } from 'react-router-dom'
-import { useFetch } from '../hooks/useFetch'
-import { BackButton, Loader } from '../components'
-import { DetailTextCardLayout } from './components/DetailTextCardLayout'
-import type { Location } from '../types'
-import { API_CONFIG } from '../api'
+import { Text } from '@mantine/core'
+import { DetailTextCardLayout } from '@entities'
+import { NavigateButton } from '@features'
+import { useFetch } from '@shared/hooks'
+import { Loader } from '@shared/ui'
+import type { LocationType } from '@shared/types'
+import { API_CONFIG } from '@shared/api'
 
 const LocationDetail = () => {
   const { id } = useParams<{ id: string }>()
-  const [location, isLoading] = useFetch<Location>(
+  const [location, isLoading] = useFetch<LocationType>(
     `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.LOCATIONS}/${id}`
   )
 
@@ -15,15 +17,17 @@ const LocationDetail = () => {
 
   return (
     <div>
-      {!location ? (
-        <p>Локация не найдена</p>
+      {!location.name ? (
+        <Text size='xl' mb={20}>
+          Локация не найдена
+        </Text>
       ) : (
         <DetailTextCardLayout name={location.name} creationDate={location.created}>
           <p>Тип: {location.type}</p>
           <p>Измерение: {location.dimension}</p>
         </DetailTextCardLayout>
       )}
-      <BackButton url={'/locations'} text={'Вернуться к списку локаций'} />
+      <NavigateButton to={'/locations'}>Вернуться к списку локаций</NavigateButton>
     </div>
   )
 }

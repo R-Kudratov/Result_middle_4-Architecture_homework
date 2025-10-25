@@ -1,19 +1,20 @@
-import { EpisodeCardLayout, Loader } from '../components'
-import { useInfiniteScroll } from '../hooks/useInfiniteScroll'
-import type { Episode } from '../types'
-import { API_CONFIG } from '../api'
+import { EpisodeCardLayout } from '@entities'
+import { Flex } from '@mantine/core'
+import { Loader } from '@shared/ui'
+import { useInfiniteScroll } from '@shared/hooks'
+import { API_CONFIG } from '@shared/api'
+import type { EpisodeType } from '@shared/types'
 
 const Episodes = () => {
-  const { data, isInitialLoading, isLoading, lasElementRef } = useInfiniteScroll<Episode>(
-    API_CONFIG.ENDPOINTS.EPISODES
-  )
+  const { data, isInitialLoading, isLoading, lasElementRef } =
+    useInfiniteScroll<EpisodeType>(API_CONFIG.ENDPOINTS.EPISODES)
 
   if (isInitialLoading) {
     return <Loader />
   }
 
   return (
-    <div className='flex flex-wrap justify-center gap-5'>
+    <Flex gap={20} w='100%' wrap={'wrap'} justify='center'>
       {data.map((episode, index) => (
         <div ref={index === data.length - 1 ? lasElementRef : undefined} key={episode.id}>
           <EpisodeCardLayout episodeData={episode} />
@@ -24,7 +25,7 @@ const Episodes = () => {
           <Loader />
         </div>
       )}
-    </div>
+    </Flex>
   )
 }
 

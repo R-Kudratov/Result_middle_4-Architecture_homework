@@ -1,18 +1,20 @@
-import { LocationCardLayout, Loader } from '../components'
-import { useInfiniteScroll } from '../hooks/useInfiniteScroll'
-import type { Location } from '../types'
-import { API_CONFIG } from '../api'
+import { LocationCardLayout } from '@entities'
+import { Flex } from '@mantine/core'
+import { Loader } from '@shared/ui'
+import { useInfiniteScroll } from '@shared/hooks'
+import type { LocationType } from '@shared/types'
+import { API_CONFIG } from '@shared/api'
 
 const Locations = () => {
   const { data, isInitialLoading, isLoading, lasElementRef } =
-    useInfiniteScroll<Location>(API_CONFIG.ENDPOINTS.LOCATIONS)
+    useInfiniteScroll<LocationType>(API_CONFIG.ENDPOINTS.LOCATIONS)
 
   if (isInitialLoading) {
     return <Loader />
   }
 
   return (
-    <div className='flex flex-wrap justify-center gap-5'>
+    <Flex gap={20} w='100%' wrap={'wrap'} justify='center'>
       {data.map((location, index) => (
         <div
           ref={index === data.length - 1 ? lasElementRef : undefined}
@@ -26,7 +28,7 @@ const Locations = () => {
           <Loader />
         </div>
       )}
-    </div>
+    </Flex>
   )
 }
 

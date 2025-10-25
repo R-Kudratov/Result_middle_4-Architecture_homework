@@ -1,18 +1,20 @@
-import { CharacterCardLayout, Loader } from '../components'
-import { useInfiniteScroll } from '../hooks/useInfiniteScroll'
-import type { Character } from '../types'
-import { API_CONFIG } from '../api'
+import { CharacterCardLayout } from '@entities'
+import { Flex } from '@mantine/core'
+import { Loader } from '@shared/ui'
+import { useInfiniteScroll } from '@shared/hooks'
+import { API_CONFIG } from '@shared/api'
+import type { CharacterType } from '@shared/types'
 
 const Characters = () => {
   const { data, isInitialLoading, isLoading, lasElementRef } =
-    useInfiniteScroll<Character>(API_CONFIG.ENDPOINTS.CHARACTERS)
+    useInfiniteScroll<CharacterType>(API_CONFIG.ENDPOINTS.CHARACTERS)
 
   if (isInitialLoading) {
     return <Loader />
   }
 
   return (
-    <div className='flex flex-wrap justify-center gap-5'>
+    <Flex gap={20} w='100%' wrap={'wrap'} justify='center'>
       {data.map((character, index) => (
         <div
           ref={index === data.length - 1 ? lasElementRef : undefined}
@@ -26,7 +28,7 @@ const Characters = () => {
           <Loader />
         </div>
       )}
-    </div>
+    </Flex>
   )
 }
 
